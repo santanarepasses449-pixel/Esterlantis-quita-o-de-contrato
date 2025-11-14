@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Quitação Stellantis | G2</title>
+    <style>
+        /* CSS BÁSICO */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background-color: #003366; /* Azul Escuro Stellantis/Corporativo */
+            color: white;
+            padding: 20px 40px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .section-title {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            margin-top: 40px; 
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input[type="text"], 
+        .form-group input[type="date"],
+        .form-group select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        .input-row {
+            display: flex;
+            gap: 20px;
+        }
+        .input-row .form-group {
+            flex: 1;
+        }
+        .btn-g2 {
+            background-color: #007bff; 
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        .btn-g2:hover {
+            background-color: #0056b3;
+        }
+        .simulation-result {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #e6f7ff; 
+        }
+        .simulation-result p {
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        .simulation-result .highlight {
+            font-weight: bold;
+            color: #d9534f; 
+            font-size: 18px;
+        }
+        
+        /* CSS da Tabela */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 12px 8px;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: #004d99; /* Azul Mais Escuro */
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .data-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        .status-pendente {
+            color: #d9534f; /* Vermelho */
+            font-weight: bold;
+        }
+        .status-vencido {
+            color: #ffc107; /* Amarelo */
+            font-weight: bold;
+        }
+        .btn-antecipar {
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .btn-antecipar:hover {
+            background-color: #449d44;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Portal de Quitação Stellantis</h1>
+        <p>Acesso ao Sistema **G2** para Fornecedores</p>
+    </header>
+
+    <div class="container">
+        
+        <h2 class="section-title">Acesso ao Portal</h2>
+        
+        <form>
+            <div class="form-group">
+                <label for="cnpj">CNPJ do Fornecedor:</label>
+                <input type="text" id="cnpj" name="cnpj" placeholder="Ex: 00.000.000/0001-00" value="01.234.567/0001-89" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="senha">Senha de Acesso (G2):</label>
+                <input type="password" id="senha" name="senha" value="********" required>
+            </div>
+            
+            <button type="submit" class="btn-g2">Entrar</button>
+        </form>
+
+        <hr style="margin-top: 30px; border-color: #eee;">
+
+        <h2 class="section-title">Títulos a Receber (Sistema G2)</h2>
+        <p>Clique em **"Antecipar"** para carregar o título na ferramenta de simulação abaixo.</p>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nº do Título</th>
+                    <th>Emissão</th>
+                    <th>Vencimento</th>
+                    <th>Valor (R$)</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-valor="18500.00" data-vencimento="2025-11-30">
+                    <td>STLN-45812</td>
+                    <td>01/11/2025</td>
+                    <td>30/11/2025</td>
+                    <td>R$ 18.500,00</td>
+                    <td><span class="status-pendente">Pendente</span></td>
+                    <td><button class="btn-antecipar" onclick="preencherSimulacao(this)">Antecipar</button></td>
+                </tr>
+                <tr data-valor="45210.50" data-vencimento="2026-01-10">
+                    <td>STLN-45903</td>
+                    <td>10/10/2025</td>
+                    <td>10/01/2026</td>
+                    <td>R$ 45.210,50</td>
+                    <td><span class="status-pendente">Pendente</span></td>
+                    <td><button class="btn-antecipar" onclick="preencherSimulacao(this)">Antecipar</button></td>
+                </tr>
+                <tr data-valor="7990.00" data-vencimento="2025-11-14">
+                    <td>STLN-45119</td>
+                    <td>20/09/2025</td>
+                    <td>14/11/2025</td>
+                    <td><strike>R$ 7.990,00</strike></td>
+                    <td><span class="status-vencido">Vence Hoje</span></td>
+                    <td><button class="btn-antecipar" disabled>Pagamento em Processo</button></td>
+                </tr>
+                <tr data-valor="112350.00" data-vencimento="2026-02-15">
+                    <td>STLN-46001</td>
+                    <td>14/11/2025</td>
+                    <td>15/02/2026</td>
+                    <td>R$ 112.350,00</td>
+                    <td><span class="status-pendente">Pendente</span></td>
+                    <td><button class="btn-antecipar" onclick="preencherSimulacao(this)">Antecipar</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">Simulação de Antecipação de Recebíveis</h2>
+        <p>Utilize esta ferramenta, integrada ao **G2**, para simular a liquidação antecipada dos seus títulos com a Stellantis.</p>
+
+        <form onsubmit="event.preventDefault(); simularAntecipacao();">
+            
+            <div class="input-row">
+                <div class="form-group">
+                    <label for="valor">Valor Nominal do Título (R$):</label>
+                    <input type="text" id="valor" name="valor" placeholder="10000.00" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="vencimento">Data de Vencimento Original:</label>
+                    <input type="date" id="vencimento" name="vencimento" required>
+                </div>
+            </div>
+            
+            <div class="input-row">
+                <div class="form-group">
+                    <label for="antecipacao">Data Desejada para Antecipação (Hoje: 14/11/2025):</label>
+                    <input type="date" id="antecipacao" name="antecipacao" value="2025-11-14" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="taxa">Taxa Diária de Desconto (G2):</label>
+                    <input type="text" id="taxa" name="taxa" value="0.045" placeholder="0.05" required>
+                    <small>Ex: 0.045 para 0,045% ao dia</small>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-g2">Simular Antecipação</button>
+        </form>
+
+        <div id="resultado-simulacao" class="simulation-result" style="display:none;">
+            </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 Stellantis - Protótipo de Interface. Não é um site oficial.</p>
+    </footer>
+
+    <script>
+        // Função para formatar números para BRL
+        const formatBRL = (value) => {
+             // Garante que o número seja tratado corretamente antes da formatação
+            return parseFloat(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        };
+        
+        // --- NOVA FUNÇÃO: Preenche o formulário com dados da linha da tabela ---
+        function preencherSimulacao(botao) {
+            // 1. Encontra a linha (tr) do botão clicado
+            const linha = botao.closest('tr');
+
+            // 2. Extrai os dados das propriedades "data-*" da linha
+            const valor = linha.getAttribute('data-valor');
+            const vencimento = linha.getAttribute('data-vencimento');
+
+            // 3. Preenche os campos do formulário de simulação
+            document.getElementById('valor').value = valor;
+            document.getElementById('vencimento').value = vencimento;
+            
+            // Opcional: Rola a página para o formulário de simulação para melhor UX
+            document.getElementById('valor').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Opcional: Limpa o resultado anterior
+            document.getElementById('resultado-simulacao').style.display = 'none';
+
+            alert(`Título Nº ${linha.cells[0].textContent} carregado na simulação!`);
+        }
+        // --- FIM DA NOVA FUNÇÃO ---
+
+
+        function simularAntecipacao() {
+            // Obter os valores dos campos
+            const valorNominal = parseFloat(document.getElementById('valor').value.replace(',', '.'));
+            const dataVencimento = new Date(document.getElementById('vencimento').value + 'T00:00:00');
+            const dataAntecipacao = new Date(document.getElementById('antecipacao').value + 'T00:00:00');
+            const taxaDiaria = parseFloat(document.getElementById('taxa').value.replace(',', '.')) / 100; // Converte % para decimal
+
+            if (isNaN(valorNominal) || dataAntecipacao >= dataVencimento) {
+                alert('Verifique os valores. A data de antecipação deve ser anterior à data de vencimento e o valor deve ser um número.');
+                return;
+            }
+
+            // Cálculo dos dias de antecipação
+            const diferencaTempo = dataVencimento.getTime() - dataAntecipacao.getTime();
+            const diasAntecipacao = Math.ceil(diferencaTempo / (1000 * 3600 * 24));
+
+            // Cálculo do Desconto Simples (Linear - G2)
+            const fatorDesconto = taxaDiaria * diasAntecipacao;
+            const descontoTotal = valorNominal * fatorDesconto;
+
+            // Valor Líquido = Valor Nominal - Desconto Total
+            const valorLiquido = valorNominal - descontoTotal;
+            
+            // Exibir o resultado
+            const resultadoDiv = document.getElementById('resultado-simulacao');
+            resultadoDiv.innerHTML = `
+                <h3
